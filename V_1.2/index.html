@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SISOV_PRO Builder</title>
+    <style>
+        :root { --primary: #2c3e50; --success: #27ae60; --bg: #f4f7f6; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); text-align: center; width: 400px; }
+        button { background: var(--primary); color: white; border: none; padding: 12px 25px; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.3s; width: 100%; margin: 10px 0; }
+        button.secondary { background: #95a5a6; }
+        button:hover { opacity: 0.9; transform: translateY(-2px); }
+        
+        /* Modal Styles */
+        .modal-overlay { position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.6); display: none; justify-content: center; align-items: center; z-index: 1000; }
+        .modal { background: white; padding: 2rem; border-radius: 12px; width: 90%; max-width: 500px; position: relative; animation: slideDown 0.3s ease; }
+        @keyframes slideDown { from { transform: translateY(-50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        
+        pre { background: #f8f9fa; padding: 10px; border-radius: 5px; font-size: 11px; text-align: left; border-left: 4px solid var(--primary); overflow-x: auto; }
+        .status-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 5px; background: #bdc3c7; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>SISOV_PRO Generator</h2>
+        <p>Gestión de arquitectura automatizada</p>
+        <button id="btn-abrir-subida">Subir Estructura (.txt)</button>
+        <button id="btn-descargar-default" class="secondary">Usar Estructura Base</button>
+        <div id="ui-feedback"><span class="status-dot"></span> <small>Sistema Listo</small></div>
+    </div>
+
+    <div id="modal-subida" class="modal-overlay">
+        <div class="modal">
+            <h3>Cargar nueva estructura</h3>
+            <p style="font-size: 0.85rem; color: #666;">El archivo debe seguir este patrón estrictamente:</p>
+            <pre>
+├── carpeta/
+│   ├── archivo.js
+└── app.js</pre>
+            <input type="file" id="input-txt" accept=".txt" style="margin: 20px 0;">
+            <div style="display: flex; gap: 10px;">
+                <button id="btn-procesar-txt">Procesar y Generar</button>
+                <button id="btn-cerrar-modal" class="secondary">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <!--=====================================================================================-->
+
+    
+    <script src="ui_manager1.2.js"></script> 
+    <script src="parser_manager_1.2.js"></script> 
+    <script src="generador_zip_1.2.js"></script>
+    <script src="sistema_monitor1.3.js"></script>
+</body>
+</html>

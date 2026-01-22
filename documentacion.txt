@@ -1,0 +1,65 @@
+Documentation: SISOV_PRO Architecture Builder v1.0
+1. Descripción General
+El SISOV_PRO Builder es una herramienta de automatización basada en web diseñada para generar estructuras complejas de directorios y archivos JavaScript de forma instantánea. Permite al usuario definir una jerarquía mediante un archivo de texto plano (.txt) o utilizar una base predefinida, empaquetando todo en un archivo .ZIP para su implementación inmediata.
+
+2. Arquitectura de Archivos (Estructura de Carpetas)
+El sistema sigue el principio de Separación de Responsabilidades (SoC), distribuido en los siguientes archivos:
+
+index.html: Punto de entrada. Contiene el esqueleto semántico y los contenedores de la UI (Card y Modales).
+
+style.css: Hoja de estilos centralizada con variables CSS y animaciones de transición.
+
+main.js: Script Maestro. Gestiona la carga secuencial de módulos y asegura que el DOM esté listo antes de la ejecución.
+
+sistema_monitor.js: Motor de logs estéticos. Centraliza la comunicación con la consola usando códigos de colores (Info, Success, Warn, Error).
+
+ui_manager.js: Controlador de interfaz. Gestiona modales, estados del indicador visual y la lógica de Drag & Drop.
+
+parser_manager.js: El "Cerebro". Interpreta símbolos de árbol (├──, └──) y convierte texto plano en un mapa jerárquico de datos.
+
+generador_zip.js: Motor de empaquetado. Utiliza la librería JSZip para transformar el mapa del parser en carpetas y archivos reales.
+
+3. Componentes Críticos y Funcionalidades
+A. El Sistema de Estados (Feedback Visual)
+El programa cuenta con un indicador de estado dinámico (status-dot) que sincroniza el texto de la interfaz con la lógica del programa:
+
+Gris (#bdc3c7): Estado de espera (IDLE).
+
+Verde (#27ae60): Éxito en validación o descarga.
+
+Rojo (#e74c3c): Error de formato o API.
+
+Temporizador: Los estados de éxito/error regresan a Gris automáticamente tras 4 segundos para mantener la interfaz limpia.
+
+B. Motor de Arrastre y Soltado (Drag & Drop)
+Ubicado en el modal de subida, permite la interacción directa con archivos del sistema operativo. Utiliza la clase DataTransfer para sincronizar los archivos soltados con un input oculto, garantizando compatibilidad total con el procesador.
+
+C. Algoritmo de Parseo Jerárquico
+El parser_manager.js utiliza una lógica de Pila (Stack) para procesar la indentación:
+
+Detecta el prefijo de la línea (espacios o símbolos de árbol).
+
+Determina si es una carpeta (termina en /) o un archivo.
+
+Asocia los elementos hijos a sus padres correspondientes basándose en el nivel de profundidad detectado.
+
+4. Guía de Uso
+Ejecución: Abrir el archivo index.html mediante un servidor local (ej. Live Server).
+
+Carga: Presionar "Cargar Estructura (.txt)" para abrir el modal.
+
+Interacción: Arrastrar un archivo .txt que contenga la estructura deseada (ej. el patrón SISOV definido).
+
+Validación: El sistema mostrará un check verde (✔) si el archivo es válido.
+
+Generación: Presionar "Generar ZIP". El navegador descargará automáticamente un paquete con todas las carpetas y archivos JS creados.
+
+5. Estándares de Consola (Monitor)
+Para la depuración, el sistema utiliza los siguientes disparadores visuales en la consola del navegador: | Tipo | Color | Significado | | :--- | :--- | :--- | | Info | Azul | Eventos de sistema (Carga de módulos, apertura de modales). | | Success | Verde | Operaciones finalizadas con éxito (Archivo validado, ZIP creado). | | UI Warning | Naranja | Cancelaciones de usuario o advertencias de interfaz. | | API Error | Rojo | Errores críticos, fallos en el parser o archivos no encontrados. |
+
+6. Mantenimiento y Escalabilidad
+Para añadir contenido base a los archivos: Modificar la función inyectarAlZip en generador_zip.js.
+
+Para cambiar colores: Editar las variables :root en style.css.
+
+Para nuevos tipos de archivos: Actualizar la validación en ui_manager.js dentro del evento change.

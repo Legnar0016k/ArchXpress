@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SISOV_PRO Builder | Generador</title>
+    <link rel="stylesheet" href="/V_1.3/styles.css">
+</head>
+<body>
+
+    <main class="card">
+        <h2>SISOV_PRO Architecture Builder v1.3</h2>
+        <p>Generador de Arquitectura</p>
+        
+        <button id="btn-abrir-subida">Cargar Estructura (.txt)</button>
+        
+        
+        <div id="ui-feedback">
+            <span class="status-dot"></span>
+            <small>Sistema en espera de un nuevo archivo...</small>
+        </div>
+    </main>
+
+    <section id="modal-subida" class="modal-overlay">
+        <div class="modal">
+            <h3>Nueva Estructura</h3>
+            <p style="font-size: 0.8rem; color: #666;">Arrastra el archivo o haz clic en la zona.</p>
+            
+            <div class="drop-zone" id="drop-zone-container">
+                <span class="drop-zone__prompt">Suelte o presione para subir el archivo .txt aquí</span>
+                <input type="file" id="input-txt" class="drop-zone__input" accept=".txt">
+            </div>
+
+            <pre>
+├── core/
+│   ├── state-manager.js
+└── app.js</pre>
+            
+            <div style="display: flex; gap: 10px; margin-top: 15px;">
+                <button id="btn-procesar-txt">Generar ZIP</button>
+                <button id="btn-cerrar-modal" class="secondary">Cancelar</button>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script type="module" src="/V_1.3/main.js"></script>
+
+</body>
+</html>
