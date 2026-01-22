@@ -1,0 +1,33 @@
+# --- OS Metadata ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Editor & IDE Config ---
+.vscode/
+.idea/
+*.swp
+*.sublime-project
+*.sublime-workspace
+
+# --- Dependencies ---
+# (Aunque usas CDN para JSZip, esto previene si llegas a instalarlo localmente)
+node_modules/
+package-lock.json
+
+# --- Temporary & Build Files ---
+*.log
+tmp/
+temp/
+dist/
+build/
+
+# --- Project Specific ---
+# Previene subir los ZIP que tú mismo generes durante las pruebas
+*.zip
+SISOV_AUTO_*.zip
+SISOV_PRO_Estructura.zip
+
+# --- Environment Secrets ---
+.env
+.env.local
