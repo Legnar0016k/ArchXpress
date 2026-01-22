@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SISOV_PRO - Descargar Estructura</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background-color: #f4f7f6; }
+        .container { text-align: center; background: white; padding: 2.5rem; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); border-top: 5px solid #2c3e50; }
+        button { background-color: #27ae60; color: white; border: none; padding: 15px 40px; font-size: 18px; border-radius: 8px; cursor: pointer; transition: transform 0.2s, background 0.3s; font-weight: bold; }
+        button:hover { background-color: #2ecc71; transform: scale(1.05); }
+        .status { margin-top: 20px; font-size: 14px; color: #7f8c8d; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Arquitectura SISOV_PRO</h2>
+        <p>Generar paquete ZIP con estructura de carpetas y archivos JS.</p>
+        <button id="btn-descargar">Descargar Estructura .ZIP</button>
+        <div id="status-msg" class="status">Listo para generar</div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    
+    <script src="generador_carpetas_1.1.js"></script>
+    <script src="sistema_monitor_1.1.js"></script>
+</body>
+</html>
